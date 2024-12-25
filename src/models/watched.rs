@@ -33,7 +33,7 @@ impl WatchedRepo {
     }
 
     pub fn drop(&mut self, latest_episode: u32, show: &str) -> Result<(), &'static str> {
-        self.append_show(&format!("(dropped at ep {}) {}", latest_episode, show))
+        self.append_show(&format!("(drop: {}) {}", latest_episode, show))
     }
 }
 

@@ -105,7 +105,7 @@ fn _main() -> Result<(), Box<dyn Error>> {
             };
             watched_model.drop(latest_episode, &show)?;
             if args.git {
-                git_add_commit(&data.data_dir, format!("drop at {latest_episode} -> {show}"))?;
+                git_add_commit(&data.data_dir, format!("drop ep{latest_episode} -> {show}"))?;
             }
             Ok(())
         },
