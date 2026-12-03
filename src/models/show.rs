@@ -57,15 +57,25 @@ pub struct CurrentRepo {
 
 impl CurrentRepo {
     pub fn normalize_show_pattern(&self, pattern: &str) -> Result<ValidatedTitle, String> {
-        ValidatedTitle::from_pattern(self.current.keys().cloned().collect::<Vec<String>>(), pattern)
+        ValidatedTitle::from_pattern(
+            self.current
+                .keys()
+                .cloned()
+                .collect::<Vec<String>>(),
+            pattern,
+        )
     }
 
     fn get_mut_show(&mut self, show_title: &ValidatedTitle) -> &mut Show {
-        self.current.get_mut(&show_title.0).unwrap()
+        self.current
+            .get_mut(&show_title.0)
+            .unwrap()
     }
 
     fn get_show(&self, show_title: &ValidatedTitle) -> &Show {
-        self.current.get(&show_title.0).unwrap()
+        self.current
+            .get(&show_title.0)
+            .unwrap()
     }
 
     pub fn new_show(
@@ -74,12 +84,18 @@ impl CurrentRepo {
         link: Option<&String>,
         dlink: Option<&String>,
     ) -> Result<(), &'static str> {
-        self.current.insert(show_title.to_owned(), Show::new(link, dlink));
+        self.current
+            .insert(show_title.to_owned(), Show::new(link, dlink));
         self.save()
     }
 
     pub fn list(&self, should_links: bool) -> Result<(), &'static str> {
-        let longest_title = match self.current.keys().map(|show_name| show_name.len()).max() {
+        let longest_title = match self
+            .current
+            .keys()
+            .map(|show_name| show_name.len())
+            .max()
+        {
             Some(length) => length,
             None => return Err("you have no shows you're currently watching"),
         };
@@ -120,7 +136,9 @@ impl CurrentRepo {
     }
 
     pub fn remove(mut self, show_title: &ValidatedTitle) -> Result<(), &'static str> {
-        self.current.remove(&show_title.0).unwrap();
+        self.current
+            .remove(&show_title.0)
+            .unwrap();
         self.save()
     }
 
@@ -129,7 +147,8 @@ impl CurrentRepo {
         show_title: &ValidatedTitle,
         new_episode: u32,
     ) -> Result<(), &'static str> {
-        self.get_mut_show(show_title).episode = new_episode;
+        self.get_mut_show(show_title)
+            .episode = new_episode;
         self.save()
     }
 
@@ -138,7 +157,8 @@ impl CurrentRepo {
         show_title: &ValidatedTitle,
         new_downloaded: u32,
     ) -> Result<(), &'static str> {
-        self.get_mut_show(show_title).downloaded = new_downloaded;
+        self.get_mut_show(show_title)
+            .downloaded = new_downloaded;
         self.save()
     }
 
@@ -161,7 +181,8 @@ impl CurrentRepo {
     }
 
     pub fn get_downloaded(&self, show_title: &ValidatedTitle) -> u32 {
-        self.get_show(show_title).downloaded
+        self.get_show(show_title)
+            .downloaded
     }
 
     pub fn get_next_episode_link(&self, show_title: &ValidatedTitle) -> String {
@@ -205,7 +226,8 @@ impl CurrentRepo {
 
         let yaml =
             serde_yaml::to_string(&sorted_shows).map_err(|_| "couldn't serialize current model into yaml")?;
-        fs::write(self.file_path.as_path(), yaml).map_err(|_| "failed to write to current.yml") // we ensure the file exists on creation of the type
+        // we ensure the file exists on creation of the type
+        fs::write(self.file_path.as_path(), yaml).map_err(|_| "failed to write to current.yml")
     }
 }
 

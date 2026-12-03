@@ -14,16 +14,27 @@ pub struct WlRepo {
 impl WlRepo {
     pub fn normalize_show_pattern(&self, pattern: &str) -> Result<ValidatedTitle, String> {
         ValidatedTitle::from_pattern(
-            self.contents.lines().map(|line| line.to_owned()).collect(),
+            self.contents
+                .lines()
+                .map(|line| line.to_owned())
+                .collect(),
             pattern,
         )
     }
 
     pub fn add(&mut self, what: &str) -> Result<(), String> {
-        if self.contents.lines().any(|line| line == what) {
+        if self
+            .contents
+            .lines()
+            .any(|line| line == what)
+        {
             return Err(format!("watch later list already contains: '{}'", what));
         }
-        let mut lines: Vec<String> = self.contents.lines().map(|line| line.to_owned()).collect();
+        let mut lines: Vec<String> = self
+            .contents
+            .lines()
+            .map(|line| line.to_owned())
+            .collect();
         lines.push(what.to_owned());
         self.contents = lines.join("\n");
         Ok(self.save()?)

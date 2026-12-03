@@ -13,7 +13,11 @@ pub struct WatchedRepo {
 impl WatchedRepo {
     pub fn read(&mut self) -> Result<(), &'static str> {
         let mut contents = String::new();
-        if self.file.read_to_string(&mut contents).is_err() {
+        if self
+            .file
+            .read_to_string(&mut contents)
+            .is_err()
+        {
             return Err("couldn't read watched file");
         }
         println!("{}", contents.trim_end());

@@ -38,7 +38,10 @@ impl ValidatedTitle {
 
         let mut candidates: Vec<_> = titles
             .iter()
-            .filter(|&show| show.to_lowercase().contains(&lowercase_pattern))
+            .filter(|&show| {
+                show.to_lowercase()
+                    .contains(&lowercase_pattern)
+            })
             .collect();
 
         if candidates.is_empty() {
