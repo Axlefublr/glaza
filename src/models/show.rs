@@ -18,7 +18,9 @@ type Shows = HashMap<String, Show>;
 pub struct Show {
     pub episode: u32,
     pub downloaded: u32,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub link: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub dlink: Option<String>,
 }
 
