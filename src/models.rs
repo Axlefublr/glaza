@@ -24,14 +24,14 @@ impl ValidatedTitle {
 
         for key in titles.iter() {
             if key == pattern {
-                eprintln!("successful exact case-sensitive match: {}", key);
+                eprintln!("{}", key);
                 return Ok(ValidatedTitle(key.to_owned()));
             }
         }
 
         for key in titles.iter() {
             if key.to_lowercase() == lowercase_pattern {
-                eprintln!("successful exact case-insensitive match: {}", key);
+                eprintln!("{}", key);
                 return Ok(ValidatedTitle(key.to_owned()));
             }
         }
@@ -42,7 +42,7 @@ impl ValidatedTitle {
             .collect();
 
         if candidates.is_empty() {
-            return Err("unsuccessful case-insensitive substring match".into());
+            return Err("no matches".into());
         }
 
         let insensitive_candidates = candidates.clone();
@@ -54,33 +54,33 @@ impl ValidatedTitle {
 
         match candidates.len() {
             0 => Err(format!(
-            "case-insensitive substring match (too many): '{}'\nand then, unsuccessful case-sensitive substring match",
+                "too many matches:\n`{}`",
                 insensitive_candidates
                     .iter()
                     .map(|candidate| *candidate as &str)
                     .collect::<Vec<&str>>()
-                    .join("', '")
+                    .join("`, `")
             )),
             1 => {
                 // if we got here without retaining, that means we matched precisely a single show
                 // case-insensitively.
                 // if we did retain, that means we could only get to precisely 1 show once we
                 // searched case-sensitively
-                eprintln!("successful case-{}sensitive substring match: '{}'", if retained { "" } else { "in" } , candidates[0]);
+                eprintln!("{}", candidates[0]);
                 Ok(ValidatedTitle(candidates[0].to_owned()))
             },
             _ => Err(format!(
-                "case-insensitive substring match (too many): '{}'\nand then, case-sensitive substring match (too many): '{}'",
+                "too many case-insensitive matches:\n`{}`\nand then, too many case-sensitive matches:\n`{}`",
                 insensitive_candidates
                     .iter()
                     .map(|candidate| *candidate as &str)
                     .collect::<Vec<&str>>()
-                    .join("', '"),
+                    .join("`, `"),
                 candidates
                     .iter()
                     .map(|candidate| *candidate as &str)
                     .collect::<Vec<&str>>()
-                    .join("', '")
+                    .join("`, `")
             )),
         }
     }
